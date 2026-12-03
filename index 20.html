@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RAMBO — учись программированию и дизайну</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#094D27;--deep:#06361B;--cream:#E8E2D3;--muted:#B5BFA9;--line:#2A6B45;--ink:#06361B;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--green);color:var(--cream);font:400 17px/1.6 Manrope,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font:400 34px/1 Anton,Impact,sans-serif;letter-spacing:.02em;color:var(--cream);text-decoration:none}
+nav a{color:var(--cream);text-decoration:none;margin-left:20px;font-weight:600}
+nav a:hover,a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;margin:0}
+h1{font-size:clamp(48px,9vw,104px);padding:36px 0 18px;max-width:11ch}
+h2{font-size:clamp(34px,5vw,56px);margin-bottom:20px}
+.lead{max-width:52ch;color:var(--muted);font-size:19px}
+.btn{display:inline-block;background:var(--cream);color:var(--ink);border:0;border-radius:2px;padding:13px 22px;font:800 16px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:#fff}
+section{padding:56px 0}
+.lab{background:var(--deep);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lab-top{display:flex;gap:8px;flex-wrap:wrap;padding:12px;border-bottom:1px solid var(--line)}
+.chip{background:transparent;color:var(--cream);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font:600 14px Manrope,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.lab-body{display:grid;grid-template-columns:1fr 1fr;min-height:300px}
+textarea{width:100%;min-height:300px;resize:vertical;background:transparent;color:var(--cream);border:0;border-right:1px solid var(--line);padding:16px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}
+iframe{width:100%;height:100%;min-height:300px;border:0;background:#fff}
+.tabs{display:flex;gap:10px;margin-bottom:22px}
+.tab{font:400 24px Anton,Impact,sans-serif;background:none;color:var(--muted);border:0;border-bottom:3px solid transparent;padding:4px 2px;cursor:pointer;margin-right:12px}
+.tab[aria-selected=true]{color:var(--cream);border-color:var(--cream)}
+.bar{height:8px;background:var(--deep);border-radius:99px;overflow:hidden;margin:6px 0 20px}
+.bar i{display:block;height:100%;width:0;background:var(--cream);transition:width .35s}
+ul{list-style:none;margin:0;padding:0}
+li{border-top:1px solid var(--line)}
+li:last-child{border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;color:var(--cream);text-align:left;padding:16px 4px;font:inherit;cursor:pointer}
+.row:hover{background:rgba(232,226,211,.06)}
+.box{flex:none;width:24px;height:24px;border:2px solid var(--cream);border-radius:50%;display:grid;place-items:center;font-size:14px;color:var(--ink)}
+.row[aria-pressed=true] .box{background:var(--cream)}
+.row[aria-pressed=true] .t{text-decoration:line-through;color:var(--muted)}
+.t{flex:1;font-weight:600}.m{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.grid p{margin:6px 0 0;color:var(--muted)}
+.grid h3{margin:0;font:400 26px Anton,Impact,sans-serif}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:720px){.lab-body{grid-template-columns:1fr}textarea{border-right:0;border-bottom:1px solid var(--line)}nav a:not(.btn){display:none}}
+dialog{background:var(--deep);color:var(--cream);border:1px solid var(--line);border-radius:6px;max-width:560px;width:calc(100% - 32px);padding:24px}dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{font:400 32px/1.1 Anton,Impact,sans-serif;margin:0 0 10px}.opt{display:block;width:100%;text-align:left;margin:8px 0;border-radius:6px}input.in{width:100%;padding:12px;border-radius:4px;border:1px solid var(--line);background:var(--green);color:var(--cream);font:inherit;margin:10px 0}.ok{color:#9be3a8;font-weight:600}.no{color:#ffb4a8;font-weight:600}.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+body{padding-bottom:120px}.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:20;display:flex;justify-content:space-between;gap:2px;width:min(560px,calc(100% - 24px));background:var(--deep);border:1px solid var(--line);border-radius:44px;padding:10px 10px 9px;box-shadow:0 10px 30px rgba(0,0,0,.4)}.dock button{flex:1;min-width:0;background:none;border:0;color:var(--cream);display:flex;flex-direction:column;align-items:center;gap:6px;font:800 11px/1.1 Manrope,sans-serif;cursor:pointer;padding:0}.dock .ic{width:46px;height:46px;border-radius:50%;background:rgba(232,226,211,.14);display:grid;place-items:center}.dock svg{width:22px;height:22px;fill:var(--cream)}.dock [aria-current=true] .ic{background:var(--cream)}.dock [aria-current=true] svg{fill:var(--ink)}.dock [aria-current=true]{color:#fff}.gl dt{font-weight:800;margin-top:12px}.gl dd{margin:2px 0 0;color:var(--muted)}pre.cs{background:var(--green);border:1px solid var(--line);border-radius:4px;padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;margin:6px 0}.gd-in{max-height:60vh;overflow:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#top">RAMBO</a>
+  <nav><a href="#lab">Практика</a><a href="#courses">Курсы</a><button class="chip" id="acct" style="margin-left:20px">Войти</button></nav>
+</header>
+
+<main id="top">
+<section style="padding-top:20px">
+  <h1>Код и дизайн с нуля</h1>
+  <p class="lead">Короткие уроки, живая практика прямо в браузере и понятный путь от первой строчки кода до готового сайта.</p>
+  <p style="margin-top:26px"><a class="btn" href="#lab">Попробовать код</a></p>
+</section>
+
+<section id="lab">
+  <h2>Напиши код — увидишь результат</h2>
+  <p class="lead" style="margin-bottom:22px">Измени код слева. Страница справа обновится сразу. Выбери задание, чтобы загрузить пример.</p>
+  <div class="lab">
+    <div class="lab-top" role="group" aria-label="Задания">
+      <button class="chip" data-s="0" aria-pressed="true">Заголовок</button>
+      <button class="chip" data-s="1" aria-pressed="false">Кнопка</button>
+      <button class="chip" data-s="2" aria-pressed="false">Карточка</button>
+    </div>
+    <div class="lab-body">
+      <textarea id="code" spellcheck="false" aria-label="Редактор кода"></textarea>
+      <iframe id="out" title="Результат" sandbox></iframe>
+    </div>
+  </div>
+  <p class="m" id="task" style="margin-top:12px"></p>
+  <p><button class="btn" id="chkbtn">Проверить</button> <span id="chk" style="margin-left:10px" role="status"></span></p>
+</section>
+
+<section id="courses">
+  <h2>Курсы</h2>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-t="code" aria-selected="true">Программирование</button>
+    <button class="tab" role="tab" data-t="design" aria-selected="false">Дизайн</button>
+  </div>
+  <div class="m" id="count"></div>
+  <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+  <ul id="list"></ul>
+</section>
+
+<section>
+  <div class="grid">
+    <div><h3>Учись делая</h3><p>В каждом уроке есть задание. Сначала попробуй сам, потом читай разбор.</p></div>
+    <div><h3>Маленькие шаги</h3><p>Урок занимает 5–15 минут. Отмечай пройденное и следи за прогрессом.</p></div>
+    <div><h3>Код и дизайн вместе</h3><p>Ты рисуешь интерфейс и сразу собираешь его в рабочую страницу.</p></div>
+  </div>
+</section>
+</main>
+
+<footer><span class="logo" style="font-size:26px">RAMBO</span><span>Прогресс хранится в твоём браузере.</span></footer>
+</div>
+
+<script>
+var SNIP=[
+{task:'Задание: сделай заголовок крупнее и поменяй его цвет.',code:'<h1 style="font-family:Georgia;color:#094D27">Привет, мир!</h1>\n<p>Это моя первая страница.</p>'},
+{task:'Задание: добавь кнопке скругление и свой цвет фона.',code:'<style>\nbutton{background:#094D27;color:#fff;border:0;padding:14px 26px;font-size:18px}\n</style>\n<button>Нажми меня</button>'},
+{task:'Задание: измени отступы и тень карточки.',code:'<style>\nbody{background:#eee;font-family:sans-serif;padding:30px}\n.card{background:#fff;padding:24px;border-radius:12px;max-width:260px;box-shadow:0 6px 20px rgba(0,0,0,.15)}\n</style>\n<div class="card"><h3>Карточка</h3><p>Текст внутри карточки.</p></div>'}
+];
+var code=document.getElementById('code'),out=document.getElementById('out'),task=document.getElementById('task');
+function run(){out.srcdoc=code.value}
+function load(i){code.value=SNIP[i].code;task.textContent=SNIP[i].task;
+ document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.s==i)});run()}
+document.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){load(+c.dataset.s)}});
+code.addEventListener('input',run);load(0);
+
+var COURSES={
+code:[['Как работает сайт',5],['HTML: заголовки, текст, ссылки',10],['CSS: цвета, отступы, шрифты',12],['Flexbox: раскладываем элементы',12],['JavaScript: переменные и условия',15],['JavaScript: функции и события',15],['Первый проект: личная страница',20]],
+design:[['Из чего состоит интерфейс',6],['Цвет: палитра и контраст',10],['Шрифты: пара и иерархия',10],['Сетка и отступы',12],['Кнопки, формы, состояния',12],['Макет мобильного экрана',15],['Первый проект: логотип и обложка',20]]};
+var cur='code',done={};
+try{done=JSON.parse(localStorage.getItem('rambo-done')||'{}')}catch(e){done={}}
+function save(){try{localStorage.setItem('rambo-done',JSON.stringify(done))}catch(e){}}
+function render(){
+ var L=COURSES[cur],ul=document.getElementById('list'),n=0;ul.innerHTML='';
+ L.forEach(function(x,i){var k=cur+i,on=!!done[k];if(on)n++;
+  var li=document.createElement('li'),b=document.createElement('button');
+  b.className='row';b.setAttribute('aria-pressed',on);
+  b.innerHTML='<span class="box">'+(on?'✓':'')+'</span><span class="t"></span><span class="m">'+x[1]+' мин</span>';
+  b.querySelector('.t').textContent=x[0];
+  b.onclick=function(){done[k]=!done[k];save();render()};
+  li.appendChild(b);ul.appendChild(li)});
+ document.getElementById('count').textContent='Пройдено '+n+' из '+L.length;
+ document.getElementById('fill').style.width=(n/L.length*100)+'%';
+ document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.t===cur)})}
+document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){cur=t.dataset.t;render()}});
+render();
+</script>
+<dialog id="dl" aria-labelledby="dt"><h3 id="dt"></h3><div class="m" id="dm"></div><p id="dx"></p><div id="dq"></div><p id="dr" role="status"></p><div class="acts"><button class="btn" id="dn" hidden>Следующий урок</button><button class="chip" id="dc">Закрыть</button></div></dialog>
+<dialog id="ld" aria-label="Вход"><h3>Как тебя зовут?</h3><p class="m">Имя и прогресс хранятся только в этом браузере.</p><input class="in" id="nm" maxlength="30" placeholder="Твоё имя"><div class="acts"><button class="btn" id="ns">Сохранить</button><button class="chip" id="nx">Выйти</button><button class="chip" id="nc">Закрыть</button></div></dialog>
+<script>
+var CHK=[function(c){var m=c.match(/font-size\s*:\s*(\d+)/);return !!m&&+m[1]>=40},function(c){return /border-radius\s*:\s*[1-9]/.test(c)&&!/background\s*:\s*#094D27/i.test(c)},function(c){return !/padding\s*:\s*24px/.test(c)&&!/rgba\(0,0,0,\.15\)/.test(c)},function(c){return /display\s*:\s*flex/.test(c)&&/justify-content\s*:\s*center/.test(c)},function(c){return !/Нажато!/.test(c)&&/<button/.test(c)}];
+SNIP.push({task:'Задание: выровняй три блока по центру ряда через flex.',code:'<style>\n.row{display:block;background:#ddd;padding:12px}\n.row div{background:#094D27;color:#fff;padding:12px;margin:6px}\n</style>\n<div class="row"><div>1</div><div>2</div><div>3</div></div>'},{task:'Задание: поменяй текст, который появится после нажатия.',code:'<button onclick="this.textContent=\'Нажато!\'" style="padding:14px;font-size:18px">Нажми</button>'});
+['Flexbox','Скрипт'].forEach(function(n,j){var b=document.createElement('button');b.className='chip';b.dataset.s=3+j;b.setAttribute('aria-pressed','false');b.textContent=n;b.onclick=function(){load(3+j)};document.querySelector('.lab-top').appendChild(b)});
+var curS=0,_l=load;load=function(i){curS=i;document.getElementById('chk').textContent='';_l(i)};
+document.getElementById('chkbtn').onclick=function(){var ok=CHK[curS](code.value),e=document.getElementById('chk');e.className=ok?'ok':'no';e.textContent=ok?'Верно! Задание выполнено.':'Пока не получилось. Прочитай задание и попробуй ещё.'};
+var LS={code:[['Браузер запрашивает страницу у сервера и получает HTML, CSS и JavaScript. HTML задаёт структуру, CSS — внешний вид, JavaScript — поведение.','Что отвечает за внешний вид страницы?',['HTML','CSS','JavaScript'],1],['Страница состоит из тегов: <h1> — главный заголовок, <p> — абзац, <a href> — ссылка. Большинство тегов открывается и закрывается: <p>текст</p>.','Каким тегом делают ссылку?',['<p>','<a>','<h1>'],1],['Правило CSS выбирает элемент и задаёт свойства: h1 { color: green; margin: 20px; }. margin — внешний отступ, padding — внутренний.','Какое свойство меняет внутренний отступ?',['margin','padding','border'],1],['display: flex превращает контейнер в гибкий ряд. justify-content выравнивает по главной оси, align-items — по поперечной, gap задаёт расстояние.','Что выравнивает элементы по горизонтали в ряду?',['justify-content','align-items','gap'],0],['Переменная хранит значение: let age = 12;. Условие if (age >= 18) { ... } выполняет код, только когда проверка верна.','Какое слово объявляет переменную?',['let','if','gap'],0],['Функция — именованный кусок кода: function hello(name) { return \'Привет, \' + name; }. Событие запускает функцию, например onclick при нажатии.','Что запускает функцию при нажатии на кнопку?',['Тег <p>','Событие onclick','Свойство color'],1],['Собери личную страницу: заголовок с твоим именем, абзац о себе, список увлечений и ссылка. Оформи её цветом и отступами, как в практике выше.','С чего лучше начать проект?',['С цвета фона','Со структуры HTML','С анимации'],1]],design:[['Интерфейс состоит из текста, кнопок, полей, изображений и отступов между ними. Хороший интерфейс понятен без объяснений.','Что делает интерфейс хорошим?',['Много эффектов','Он понятен без объяснений','Много цветов'],1],['Контраст — разница между цветом текста и фона. Для обычного текста нужно не меньше 4,5 к 1. Бери 2–3 основных цвета и один акцентный.','Минимальный контраст для обычного текста?',['1,5 к 1','4,5 к 1','10 к 1'],1],['Бери два шрифта: один для заголовков, другой для текста. Иерархию создают размер и насыщенность: заголовок крупнее и жирнее абзаца.','Что создаёт иерархию?',['Размер и насыщенность','Только цвет','Число шрифтов'],0],['Сетка выравнивает элементы по колонкам. Отступы берут кратными 4 или 8 пикселям: 8, 16, 24, 32.','Какие отступы удобны?',['7, 13, 21','8, 16, 24','5, 11, 19'],1],['У кнопки есть состояния: обычное, наведение, нажатие, отключено, фокус. Фокус нужен тем, кто работает с клавиатуры.','Для чего нужно состояние фокуса?',['Для работы с клавиатуры','Для анимации','Для рекламы'],0],['Начинай с мобильного экрана шириной около 390 px. Важное ставь вверх, а кнопки делай не ниже 44 px, чтобы в них было легко попасть.','Минимальная высота кнопки на телефоне?',['20 px','44 px','100 px'],1],['Собери обложку: название, один образ, две краски и один шрифт. Как у RAMBO: тёмно-зелёный фон и кремовые буквы.','Сколько основных шрифтов в простом логотипе?',['Один','Пять','Десять'],0]]};
+var CD={code:'Курс для новичков: от первого тега до своей страницы.',design:'Курс по основам визуального дизайна интерфейсов.'};
+var dl=document.getElementById('dl'),ci=0;
+function open_(i){ci=i;var d=LS[cur][i],k=cur+i,q=document.getElementById('dq');
+ document.getElementById('dt').textContent=COURSES[cur][i][0];document.getElementById('dm').textContent='Урок '+(i+1)+' из '+COURSES[cur].length+', '+COURSES[cur][i][1]+' мин';
+ document.getElementById('dx').textContent=d[0];document.getElementById('dr').textContent=done[k]?'Урок уже пройден.':'';document.getElementById('dr').className=done[k]?'ok':'';
+ q.innerHTML='';var h=document.createElement('p');h.style.fontWeight='800';h.textContent=d[1];q.appendChild(h);
+ d[2].forEach(function(o,j){var b=document.createElement('button');b.className='chip opt';b.textContent=o;b.onclick=function(){var r=document.getElementById('dr');if(j===d[3]){done[k]=true;save();render();r.className='ok';r.textContent='Верно! Урок пройден.'}else{r.className='no';r.textContent='Неверно. Перечитай текст и попробуй ещё.'}};q.appendChild(b)});
+ document.getElementById('dn').hidden=i>=COURSES[cur].length-1;if(!dl.open)dl.showModal()}
+document.getElementById('dn').onclick=function(){open_(ci+1)};document.getElementById('dc').onclick=function(){dl.close()};
+render=function(){var L=COURSES[cur],ul=document.getElementById('list'),n=0;ul.innerHTML='';
+ var cd=document.getElementById('cd');if(!cd){cd=document.createElement('p');cd.id='cd';cd.className='lead';document.getElementById('count').before(cd)}cd.textContent=CD[cur];
+ L.forEach(function(x,i){var k=cur+i,on=!!done[k];if(on)n++;var li=document.createElement('li'),b=document.createElement('button');b.className='row';b.setAttribute('aria-pressed',on);b.innerHTML='<span class="box">'+(on?'✓':'')+'</span><span class="t"></span><span class="m">'+x[1]+' мин</span>';b.querySelector('.t').textContent=x[0];b.onclick=function(){open_(i)};li.appendChild(b);ul.appendChild(li)});
+ document.getElementById('count').textContent='Пройдено '+n+' из '+L.length;document.getElementById('fill').style.width=(n/L.length*100)+'%';
+ document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.t===cur);t.onclick=function(){location.hash=t.dataset.t}})};
+function route(){var h=location.hash.slice(1);if(COURSES[h]){cur=h;render();document.getElementById('courses').scrollIntoView()}}
+addEventListener('hashchange',route);render();route();
+var ld=document.getElementById('ld'),ac=document.getElementById('acct'),nm='';
+try{nm=localStorage.getItem('rambo-name')||''}catch(e){}
+function who(){ac.textContent=nm?'Привет, '+nm:'Войти'}who();
+ac.onclick=function(){document.getElementById('nm').value=nm;ld.showModal()};
+document.getElementById('nc').onclick=function(){ld.close()};
+document.getElementById('ns').onclick=function(){nm=document.getElementById('nm').value.trim();try{localStorage.setItem('rambo-name',nm)}catch(e){}who();ld.close()};
+document.getElementById('nx').onclick=function(){nm='';try{localStorage.removeItem('rambo-name')}catch(e){}who();ld.close()};
+</script>
+<dialog id="gd" aria-labelledby="gt"><h3 id="gt"></h3><div class="gd-in" id="gb"></div><div class="acts"><button class="chip" id="gc">Закрыть</button></div></dialog>
+<script>
+var IC={top:'M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z',courses:'M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4L12 21l7-3.8v-4L12 17l-7-3.8z',lab:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.5 5.5-2.2 6.8-6.8 2.2 2.2-6.8 6.8-2.2z',g:'M12 6C10.5 4.8 8.2 4 5 4v14c3.2 0 5.5.8 7 2 1.5-1.2 3.8-2 7-2V4c-3.2 0-5.5.8-7 2z',f:'M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13h8v1.8H8V13zm0 3.5h8v1.8H8v-1.8z'};
+var DK=[['top','Главная'],['courses','Мои курсы'],['lab','Практика'],['g','Словарь'],['f','Шпаргалки']];
+var GL=[['HTML','язык разметки: он задаёт структуру страницы.'],['CSS','язык стилей: цвета, шрифты, отступы, расположение.'],['JavaScript','язык программирования, который оживляет страницу.'],['Тег','метка в HTML в угловых скобках, например <p>.'],['Селектор','часть CSS-правила, которая выбирает, какой элемент оформлять.'],['Переменная','имя, под которым хранится значение.'],['Функция','набор инструкций с именем, который можно запускать снова.'],['Контраст','разница между цветом текста и фона.'],['Иерархия','порядок важности элементов: что читать первым.'],['Сетка','каркас из колонок для расстановки элементов.']];
+var SH=[['HTML: основа страницы','<h1>Заголовок</h1>\n<p>Абзац с <a href="https://example.com">ссылкой</a></p>\n<ul><li>Пункт</li></ul>'],['CSS: частые свойства','color: #094D27;\nbackground: #E8E2D3;\npadding: 16px;\nborder-radius: 8px;\ndisplay: flex;\ngap: 12px;'],['Дизайн: правила','Текст: контраст от 4,5 к 1\nОтступы: 8, 16, 24, 32 px\nКнопка на телефоне: от 44 px\nШрифтов: не больше двух']];
+var gd=document.getElementById('gd');
+document.getElementById('gc').onclick=function(){gd.close()};
+function panel(w){var b=document.getElementById('gb');b.innerHTML='';
+ if(w==='g'){document.getElementById('gt').textContent='Словарь';var d=document.createElement('dl');d.className='gl';GL.forEach(function(x){var t=document.createElement('dt'),e=document.createElement('dd');t.textContent=x[0];e.textContent=x[1];d.appendChild(t);d.appendChild(e)});b.appendChild(d)}
+ else{document.getElementById('gt').textContent='Шпаргалки';SH.forEach(function(x){var h=document.createElement('div'),p=document.createElement('pre'),c=document.createElement('button');h.style.cssText='margin-top:14px;font-weight:800';h.textContent=x[0];p.className='cs';p.textContent=x[1];c.className='chip';c.textContent='Копировать';c.onclick=function(){try{navigator.clipboard.writeText(x[1]);c.textContent='Скопировано'}catch(e){c.textContent='Не получилось'}};b.appendChild(h);b.appendChild(p);b.appendChild(c)})}
+ gd.showModal()}
+var dock=document.createElement('nav');dock.className='dock';dock.setAttribute('aria-label','Разделы');
+DK.forEach(function(x,i){var b=document.createElement('button');b.dataset.k=x[0];b.innerHTML='<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="'+IC[x[0]]+'"/></svg></span><span>'+x[1]+'</span>';
+ b.onclick=function(){if(x[0]==='g'||x[0]==='f')return panel(x[0]);if(x[0]==='top')scrollTo({top:0,behavior:'smooth'});else document.getElementById(x[0]).scrollIntoView({behavior:'smooth'})};dock.appendChild(b)});
+document.body.appendChild(dock);
+function mark(k){dock.querySelectorAll('button').forEach(function(b){if(b.dataset.k===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}mark('top');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)mark(e.target.dataset.k)})},{rootMargin:'-45% 0px -50% 0px'});
+ var hero=document.querySelector('main>section');hero.dataset.k='top';document.getElementById('lab').dataset.k='lab';document.getElementById('courses').dataset.k='courses';[hero,document.getElementById('lab'),document.getElementById('courses')].forEach(function(s){io.observe(s)})}
+</script>
+<script>
+var M=document.querySelector('main'),S=M.children;
+var gs=document.createElement('section');gs.id='glossary';gs.innerHTML='<h2>Словарь</h2><p class="lead">Короткие объяснения слов, которые встретятся в курсах.</p><dl class="gl"></dl>';
+GL.forEach(function(x){var t=document.createElement('dt'),e=document.createElement('dd');t.textContent=x[0];e.textContent=x[1];gs.querySelector('dl').appendChild(t);gs.querySelector('dl').appendChild(e)});
+var ss=document.createElement('section');ss.id='sheets';ss.innerHTML='<h2>Шпаргалки</h2><p class="lead">Короткие памятки. Скопируй и вставь в редактор.</p>';
+SH.forEach(function(x){var h=document.createElement('div'),p=document.createElement('pre'),c=document.createElement('button');h.style.cssText='margin-top:18px;font-weight:800';h.textContent=x[0];p.className='cs';p.textContent=x[1];c.className='chip';c.textContent='Копировать';c.onclick=function(){try{navigator.clipboard.writeText(x[1]);c.textContent='Скопировано'}catch(e){c.textContent='Не получилось'}};ss.appendChild(h);ss.appendChild(p);ss.appendChild(c)});
+M.appendChild(gs);M.appendChild(ss);
+var VIEWS={home:[0,3],lab:[1],courses:[2],glossary:[4],sheets:[5]},KEY={top:'home',courses:'courses',lab:'lab',g:'glossary',f:'sheets'},MK={home:'top',courses:'courses',lab:'lab',glossary:'g',sheets:'f'};
+function show(){var n=location.hash.slice(1);if(n==='code'||n==='design'){cur=n;render();n='courses'}if(!VIEWS[n])n='home';
+ [].forEach.call(S,function(s,i){s.hidden=VIEWS[n].indexOf(i)<0});scrollTo(0,0);mark(MK[n])}
+dock.querySelectorAll('button').forEach(function(b){b.onclick=function(){var n=KEY[b.dataset.k];if(location.hash.slice(1)===n)show();else location.hash=n}});
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
